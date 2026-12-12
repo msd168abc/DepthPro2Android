@@ -34,6 +34,10 @@
 
 ### 实机演示视频（QNN HTP 480×640）
 
+| 室内场景演示 | 室外场景演示 |
+| :---: | :---: |
+| https://github.com/user-attachments/assets/99e429c1-f537-4fc5-afe9-606509a145e0 | https://github.com/user-attachments/assets/2d34e15e-5d0e-43c0-a0f3-2020d5157479 |
+
 - **室内场景演示**：
 
 https://github.com/user-attachments/assets/99e429c1-f537-4fc5-afe9-606509a145e0
