@@ -127,13 +127,13 @@ qnn-context-binary-generator \
 Due to Qualcomm SDK licensing restrictions, QNN headers and shared libraries are not bundled in this repository. Please download Qualcomm QNN SDK 2.x from the Qualcomm Developer Portal and place the files as follows:
 
 ```text
-    QNN Headers: Copy <QNN_SDK_ROOT>/include/QNN/ to app/src/main/cpp/include/QNN/.
-    QNN Shared Libraries: Copy the following .so files to app/src/main/jniLibs/arm64-v8a/:
-       <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
-       <QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
-       <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
-       <QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
-   MNN Path Configuration: Open app/src/main/cpp/CMakeLists.txt and update the local MNN include/library paths to match your environment.
+QNN Headers: Copy <QNN_SDK_ROOT>/include/QNN/ to app/src/main/cpp/include/QNN/.
+QNN Shared Libraries: Copy the following .so files to app/src/main/jniLibs/arm64-v8a/:
+    <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
+    <QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
+    <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
+    <QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
+MNN Path Configuration: Open app/src/main/cpp/CMakeLists.txt and update the local MNN include/library paths to match your environment.
 ```
 
 3. Build and Install the APK
