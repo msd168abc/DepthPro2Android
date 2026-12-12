@@ -127,19 +127,19 @@ qnn-context-binary-generator \
 
 本仓库不包含 QNN 头文件与动态库，请从 Qualcomm 官网下载 QNN SDK 2.x 并按以下路径放置：
 
-  QNN 头文件：将 <QNN_SDK_ROOT>/include/QNN/ 复制到 app/src/main/cpp/include/QNN/
+    QNN 头文件：将 <QNN_SDK_ROOT>/include/QNN/ 复制到 app/src/main/cpp/include/QNN/
 
-  QNN 动态库：将以下 .so 复制到 app/src/main/jniLibs/arm64-v8a/
+    QNN 动态库：将以下 .so 复制到 app/src/main/jniLibs/arm64-v8a/
 
-  <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
+        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
 
-  <QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
+        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
 
-  <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
+        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
 
-  <QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
+        <QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
 
-  MNN 路径检查：打开 app/src/main/cpp/CMakeLists.txt，将其中本地 MNN 头文件与库路径修改为你本机的实际路径。
+    MNN 路径检查：打开 app/src/main/cpp/CMakeLists.txt，将其中本地 MNN 头文件与库路径修改为你本机的实际路径。
 
 2. 编译安装 APK
 使用 Android Studio 打开本工程，连接真机并点击 Run 编译安装。
