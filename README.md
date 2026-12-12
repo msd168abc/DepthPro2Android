@@ -156,7 +156,7 @@ adb push depthpro2-s_480x640_w1.mnn /sdcard/Android/data/com.example.depthpro2an
 
 ## 🙏 致谢
 
-Apple ml-depth-pro（DepthPro-v2 模型）
+[Apple ml-depth-pro](./https://github.com/apple-aiml-research/ml-depth-pro-2/tree/main)
 
 Alibaba MNN（OpenCL 推理后端）
 
