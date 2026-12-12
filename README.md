@@ -39,9 +39,13 @@ https://github.com/user-attachments/assets/38844d18-cf17-43d6-9a8d-26b64f131081
 ### 实机演示视频（QNN HTP 480×640）
 
 - **室内场景演示**：
+
 https://github.com/user-attachments/assets/99e429c1-f537-4fc5-afe9-606509a145e0
+
 - **室外场景演示**：
-https://github.com/user-attachments/assets/a76f5e17-ced2-4764-a67e-712b7f52a32eoor.
+
+https://github.com/user-attachments/assets/a76f5e17-ced2-4764-a67e-712b7f52a32eo
+
 ---
 
 ## 📁 目录结构
