@@ -123,20 +123,27 @@ qnn-context-binary-generator \
 
 ## 📱 Build & Deployment Guide
 1. Prepare Third-Party SDK Dependencies
+
 Due to Qualcomm SDK licensing restrictions, QNN headers and shared libraries are not bundled in this repository. Please download Qualcomm QNN SDK 2.x from the Qualcomm Developer Portal and place the files as follows:
 
     QNN Headers: Copy <QNN_SDK_ROOT>/include/QNN/ to app/src/main/cpp/include/QNN/.
+    
     QNN Shared Libraries: Copy the following .so files to app/src/main/jniLibs/arm64-v8a/:
+    
        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
+       
        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
+       
        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
+       
        <QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
+       
    MNN Path Configuration: Open app/src/main/cpp/CMakeLists.txt and update the local MNN include/library paths to match your environment.
 
-2. Build and Install the APK
+3. Build and Install the APK
 Open the project in Android Studio, connect your Android device, and click Run to build and install the APK.
 
-3. Push Model Files to the Device
+4. Push Model Files to the Device
 Launch the app once to initialize its external private directory, then push the converted models via adb:
 ```Bash
 adb push depthpro2_480x640_w8a16_v73.bin /sdcard/Android/data/com.example.depthpro2android/files/
