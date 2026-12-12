@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/38844d18-cf17-43d6-9a8d-26b64f131081
-
 # DepthPro2Android
 
 基于 **Qualcomm QNN (Hexagon NPU)** 与 **Alibaba MNN (OpenCL GPU)** 的 **DepthPro-v2** 安卓端实时单目度量深度估计（Metric Depth Estimation）部署工程。
@@ -44,7 +40,7 @@ https://github.com/user-attachments/assets/99e429c1-f537-4fc5-afe9-606509a145e0
 
 - **室外场景演示**：
 
-https://github.com/user-attachments/assets/a76f5e17-ced2-4764-a67e-712b7f52a32eo
+https://github.com/user-attachments/assets/2d34e15e-5d0e-43c0-a0f3-2020d5157479
 
 ---
 
@@ -71,8 +67,9 @@ DepthPro2Android/
 │   ├── mnn_test.jpg
 │   └── qnn_test.jpg
 └── README.md
+```
 
-🛠️ 模型转换流程
+## 🛠️ 模型转换流程
 
 以下转换步骤默认在 Linux / WSL2 环境下执行，输入源为导出的 480×640 ONNX 模型（例如 depthpro2-s_480x640_w1.onnx）。
 一、MNN 模型转换（FP32）
@@ -123,7 +120,7 @@ qnn-context-binary-generator \
   --binary_file depthpro2_480x640_w8a16_v73 \
   --output_dir qnn_work/android_bin
 
-📱 编译与部署指南
+## 📱 编译与部署指南
 1. 准备第三方 SDK 依赖
 
 受高通许可协议限制，本仓库不包含 QNN 头文件与动态库，请从 Qualcomm 官网下载 QNN SDK 2.x 并按以下路径放置：
@@ -154,13 +151,17 @@ adb push depthpro2_480x640_w8a16_v73.bin /sdcard/Android/data/com.example.depthp
 adb push depthpro2-s_480x640_w1.mnn /sdcard/Android/data/com.example.depthpro2android/files/
 
 重新打开 App 即可默认以 QNN-HTP 启动实时深度估计，点击左上角绿色状态栏可随时热切换至 MNN-OpenCL 进行同屏对比。
-🙏 致谢
+## 🙏 致谢
 
     Apple ml-depth-pro（DepthPro-v2 模型）
 
     Alibaba MNN（OpenCL 推理后端）
 
     Qualcomm AI Engine Direct (QNN)（Hexagon HTP NPU 加速）
+
+## 
+
+https://github.com/user-attachments/assets/0471d703-c514-4636-ac83-8cbd5c831e03
 
 📄 License
 
