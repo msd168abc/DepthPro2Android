@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/38844d18-cf17-43d6-9a8d-26b64f131081
+
 # DepthPro2Android
 
 基于 **Qualcomm QNN (Hexagon NPU)** 与 **Alibaba MNN (OpenCL GPU)** 的 **DepthPro-v2** 安卓端实时单目度量深度估计（Metric Depth Estimation）部署工程。
@@ -37,7 +41,11 @@
 > 推送到 GitHub 后，在网页端编辑本文件，直接将本地的 `qnn_indoor.mp4` 和 `qnn_outdoor.mp4` 拖拽到下方对应位置即可自动生成内嵌播放器。
 
 - **室内场景演示**：<!-- 拖拽 qnn_indoor.mp4 到此处 -->
-- **室外场景演示**：<!-- 拖拽 qnn_outdoor.mp4 到此处 -->
+- **室外场景演示**：<!-- 拖拽 qnn_outd
+
+https://github.com/user-attachments/assets/a76f5e17-ced2-4764-a67e-712b7f52a32e
+
+oor.mp4 到此处 -->
 
 ---
 
