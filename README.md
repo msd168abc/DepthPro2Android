@@ -72,6 +72,7 @@ DepthPro2Android/
 ## 🛠️ 模型转换流程
 
 以下转换步骤默认在 Linux / WSL2 环境下执行，输入源为导出的 480×640 ONNX 模型（例如 depthpro2-s_480x640_w1.onnx）。
+
 一、MNN 模型转换（FP32）
 
 ```Bash
@@ -84,7 +85,6 @@ MNNConvert \
 
 二、QNN 模型转换（HTP v73 W8A16）
 1. 准备量化校准集
-
 修改 scripts/make_calib.py 中的数据集路径。建议混合室内、室外及 15–30 cm 手机实拍近景图（本项目采用 65 IBims-1 + 35 Make3D + 15 工位近景图，共 115 张），以撑开逆深度输出层的动态范围：
 
 ```Bash
@@ -92,23 +92,23 @@ python scripts/make_calib.py
 ```
 
 2. W8A16 量化与图转换
-Bash
-
+```Bash
 qnn-onnx-converter \
   --input_network onnx_models/depthpro2-s_480x640_w1.onnx \
   --input_list qnn_work/input_list.txt \
   --act_bitwidth 16 \
   --weights_bitwidth 8 \
   --output_path qnn_work/depthpro2_480x640_w8a16.cpp
+```
 
 3. 编译宿主机 x86_64 模型库
-Bash
-
+```Bash
 qnn-model-lib-generator \
   -c qnn_work/depthpro2_480x640_w8a16.cpp \
   -b qnn_work/depthpro2_480x640_w8a16.bin \
   -o qnn_work/model_libs \
   -t x86_64-linux-clang
+```
 
 4. 离线生成手机端 Context Binary
 
@@ -125,46 +125,42 @@ qnn-context-binary-generator \
 ## 📱 编译与部署指南
 1. 准备第三方 SDK 依赖
 
-受高通许可协议限制，本仓库不包含 QNN 头文件与动态库，请从 Qualcomm 官网下载 QNN SDK 2.x 并按以下路径放置：
+本仓库不包含 QNN 头文件与动态库，请从 Qualcomm 官网下载 QNN SDK 2.x 并按以下路径放置：
 
-    QNN 头文件：将 <QNN_SDK_ROOT>/include/QNN/ 复制到 app/src/main/cpp/include/QNN/
+QNN 头文件：将 <QNN_SDK_ROOT>/include/QNN/ 复制到 app/src/main/cpp/include/QNN/
 
-    QNN 动态库：将以下 .so 复制到 app/src/main/jniLibs/arm64-v8a/
+QNN 动态库：将以下 .so 复制到 app/src/main/jniLibs/arm64-v8a/
 
-        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
+<QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtp.so
 
-        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
+<QNN_SDK_ROOT>/lib/aarch64-android/libQnnSystem.so
 
-        <QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
+<QNN_SDK_ROOT>/lib/aarch64-android/libQnnHtpV73Stub.so
 
-        <QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
+<QNN_SDK_ROOT>/lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so
 
-    MNN 路径检查：打开 app/src/main/cpp/CMakeLists.txt，将其中本地 MNN 头文件与库路径修改为你本机的实际路径。
+MNN 路径检查：打开 app/src/main/cpp/CMakeLists.txt，将其中本地 MNN 头文件与库路径修改为你本机的实际路径。
 
 2. 编译安装 APK
-
 使用 Android Studio 打开本工程，连接真机并点击 Run 编译安装。
-3. 推送模型文件到手机
 
+4. 推送模型文件到手机
 首次启动 App 创建外部私有目录后，通过 adb push 将转换好的模型推送至手机：
-Bash
-
+```Bash
 adb push depthpro2_480x640_w8a16_v73.bin /sdcard/Android/data/com.example.depthpro2android/files/
 adb push depthpro2-s_480x640_w1.mnn /sdcard/Android/data/com.example.depthpro2android/files/
+```
 
 重新打开 App 即可默认以 QNN-HTP 启动实时深度估计，点击左上角绿色状态栏可随时热切换至 MNN-OpenCL 进行同屏对比。
+
 ## 🙏 致谢
 
-    Apple ml-depth-pro（DepthPro-v2 模型）
+Apple ml-depth-pro（DepthPro-v2 模型）
 
-    Alibaba MNN（OpenCL 推理后端）
+Alibaba MNN（OpenCL 推理后端）
 
-    Qualcomm AI Engine Direct (QNN)（Hexagon HTP NPU 加速）
+Qualcomm AI Engine Direct (QNN)（Hexagon HTP NPU 加速）
 
-## 
-
-https://github.com/user-attachments/assets/0471d703-c514-4636-ac83-8cbd5c831e03
-
-📄 License
+## 📄 License
 
 本项目源码采用 MIT License 开源。模型权重与第三方 SDK 请遵循其各自原始许可协议。
