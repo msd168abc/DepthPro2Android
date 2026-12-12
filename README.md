@@ -113,14 +113,14 @@ qnn-model-lib-generator \
 4. 离线生成手机端 Context Binary
 
 若目标设备非 Hexagon v73，请先修改 scripts/htp_config.json 中的 dsp_arch 与 soc_model：
-Bash
-
+```Bash
 qnn-context-binary-generator \
   --backend ${QNN_SDK_ROOT}/lib/x86_64-linux-clang/libQnnHtp.so \
   --model qnn_work/model_libs/x86_64-linux-clang/libdepthpro2_480x640_w8a16.so \
   --config_file scripts/htp_backend_ext.json \
   --binary_file depthpro2_480x640_w8a16_v73 \
   --output_dir qnn_work/android_bin
+```
 
 ## 📱 编译与部署指南
 1. 准备第三方 SDK 依赖
@@ -144,8 +144,9 @@ MNN 路径检查：打开 app/src/main/cpp/CMakeLists.txt，将其中本地 MNN 
 2. 编译安装 APK
 使用 Android Studio 打开本工程，连接真机并点击 Run 编译安装。
 
-4. 推送模型文件到手机
-首次启动 App 创建外部私有目录后，通过 adb push 将转换好的模型推送至手机：
+3. 推送模型文件到手机
+
+4. 首次启动 App 创建外部私有目录后，通过 adb push 将转换好的模型推送至手机：
 ```Bash
 adb push depthpro2_480x640_w8a16_v73.bin /sdcard/Android/data/com.example.depthpro2android/files/
 adb push depthpro2-s_480x640_w1.mnn /sdcard/Android/data/com.example.depthpro2android/files/
