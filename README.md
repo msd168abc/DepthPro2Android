@@ -73,21 +73,23 @@ DepthPro2Android/
 
 以下转换步骤默认在 Linux / WSL2 环境下执行，输入源为导出的 480×640 ONNX 模型（例如 depthpro2-s_480x640_w1.onnx）。
 一、MNN 模型转换（FP32）
-Bash
 
+```Bash
 MNNConvert \
   -f ONNX \
   --modelFile onnx_models/depthpro2-s_480x640_w1.onnx \
   --MNNModel mnn_work/depthpro2-s_480x640_w1.mnn \
   --bizCode biz
+```
 
 二、QNN 模型转换（HTP v73 W8A16）
 1. 准备量化校准集
 
 修改 scripts/make_calib.py 中的数据集路径。建议混合室内、室外及 15–30 cm 手机实拍近景图（本项目采用 65 IBims-1 + 35 Make3D + 15 工位近景图，共 115 张），以撑开逆深度输出层的动态范围：
-Bash
 
+```Bash
 python scripts/make_calib.py
+```
 
 2. W8A16 量化与图转换
 Bash
