@@ -156,11 +156,9 @@ adb push depthpro2-s_480x640_w1.mnn /sdcard/Android/data/com.example.depthpro2an
 
 ## 🙏 致谢
 
-[Apple ml-depth-pro](./https://github.com/apple-aiml-research/ml-depth-pro-2/tree/main)
-
-Alibaba MNN（OpenCL 推理后端）
-
-Qualcomm AI Engine Direct (QNN)（Hexagon HTP NPU 加速）
+- [Apple ml-depth-pro-2](https://github.com/apple-aiml-research/ml-depth-pro-2)（DepthPro-v2 模型）
+- [Alibaba MNN](https://github.com/alibaba/MNN)（OpenCL 推理后端）
+- [Qualcomm AI Engine Direct (QNN)](https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk)（Hexagon HTP NPU 加速）
 
 ## 📄 License
 
